@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Savings Cooperative | Your Trusted Financial Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+    <body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo-container" onclick="scrollToTop()">
+                <div class="logo-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">Online Savings  Cooperative</div>
+                    <div class="logo-tagline">Your Trusted Financial Partner</div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-container" id="navContainer">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <!-- <li><a href="#about" class="nav-link">About Us</a></li> -->
+                        <li><a href="#features" class="nav-link">Services</a></li>
+                        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Empower Your Financial Future with Our Cooperative</h1>
+                <p>Join Ethiopia's fastest growing online savings and loan community. Secure your future with trusted financial services designed for your success.</p>
+                
+                <!-- Login and Join Now 按钮移动到文本下方 -->
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="heroSignupBtn">
+                        <i class="fas fa-user-plus"></i> Join Now
+                    </button>
+                    <button class="btn btn-secondary" id="heroLoginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="25000">0</span>
+                    <span class="stat-label">Active Members</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="980">0</span>
+                    <span class="stat-label">Million ETB Managed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="96">0</span>
+                    <span class="stat-label">Member Satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.9★</span>
+                    <span class="stat-label">Trust Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-title">
+            <h2>Why Choose Our Cooperative?</h2>
+            <p>Experience financial services designed with your needs in mind</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Bank-Level Security</h3>
+                <p>Your funds are protected with advanced encryption and regulatory compliance.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Competitive Returns</h3>
+                <p>Earn attractive interest rates on your savings that outperform traditional banks.</p>
+            </div>
+            
+
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>100% Digital Access</h3>
+                <p>Manage your accounts anytime, anywhere through our web platforms.</p>
+            </div> 
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community Focused</h3>
+                <p>We're owned by our members, not shareholders. Your success is our priority.</p>
+            </div> 
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Get assistance whenever you need it. Our dedicated support team is always ready.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-title">
+            <h2>What Our Members Say</h2>
+            <p>Real stories from our satisfied cooperative members across Ethiopia</p>
+        </div>
+        
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Thanks to this cooperative, I saved enough to start my own coffee shop. The loan process was smooth and the support team was incredibly helpful every step of the way."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">B</div>
+                    <div class="author-info">
+                        <h4>Dr. Berhane Mekonnen</h4>
+                        <p>Member since December 7, 2018</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "As a teacher, the regular saving helped me pursue my master's degree. The interest rates are much better than banks, and I feel part of a community that cares."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div class="author-info">
+                        <h4>Prof. Meskerem Abate</h4>
+                        <p>Member since november 15, 2018</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "The digital platform makes saving so convenient even from our rural area."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>Dr. Selomon Gabremariam</h4>
+                        <p>Member since July 22, 2017</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="logo-container" style="margin-bottom: 2rem;">
+                    <div class="logo-icon" style="width: 50px; height: 50px; border-radius: 15px;">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main" style="font-size: 1.4rem; color: white;">Online Savings Cooperative</div>
+                        <div class="logo-tagline" style="color: rgba(255,255,255,0.8);">Your Trusted Financial Partner</div>
+                    </div>
+                </div>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; line-height: 1.8;">
+                    Empowering Ethiopians with accessible financial services since 2010. Member-owned and community-focused.
+                </p>
+               
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#features"><i class="fas fa-chevron-right"></i> Our Services</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+
+            
+            <div class="footer-column">
+                <h3>Contact Information</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+251911234567"><i class="fas fa-phone"></i> +251 911 234 567</a></li>
+                    <li><a href="mailto:info@savingsloanet.com"><i class="fas fa-envelope"></i> info@set.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i>Bahir dar, Ethiopia</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 8:30AM-6:30PM</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Licensed & Regulated</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2018 Online Savingss Cooperative. All rights reserved.</p>
+            <p>Member deposits are insured and protected. This institution is regulated by the National Bank of Ethiopia.</p>
+            <p style="margin-top: 1rem;">
+                <a href="#" style="color: var(--accent-color); margin: 0 1rem;">Privacy Policy</a> | 
+                <a href="#" style="color: var(--accent-color); margin: 0 1rem;">Terms of Service</a> | 
+                <a href="#" style="color: var(--accent-color); margin: 0 1rem;">Complaints</a>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeLoginModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Member Login</h2>
+                <p>Access your savings accounts securely</p>
+            </div>
+            <form id="loginForm" action="login.php" method="POST">
+                <div class="form-group">
+                    <label for="memberId">Phone Number</label>
+                    <!-- Keep name as "memberId" (PHP expects this) -->
+                    <input type="text" id="memberId" name="memberId" class="form-input" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <!-- Keep name as "password" -->
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <!-- ... rest of form ... -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Login to Account
+                    </button>
+                </div>
+                <div class="form-footer">
+                    <p>New to our cooperative? <a href="#" id="showSignupModal">Create an account</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeSignupModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Become a Member</h2>
+                <p>Join our cooperative and start your financial journey</p>
+            </div>
+            <form id="signupForm" action="register.php" method="POST">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="full_name" class="form-input" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+251 ___ __ __ __" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Create Password</label>
+                <input type="password" id="signupPassword" name="password" class="form-input" placeholder="Create password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirm_password" class="form-input" placeholder="Confirm password" required>
+            </div>
+                             <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </div>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showLoginModal">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="./interact.js"></script>
+</body>
+</html>

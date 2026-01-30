@@ -1,0 +1,776 @@
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-title">
+        <i class="fas fa-piggy-bank"></i>
+        <span>Savings Account</span>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="summary-cards">
+    <div class="summary-card balance-card">
+        <div class="card-header">
+            <div class="card-title">Total Savings Balance</div>
+            <div class="card-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+        </div>
+        <div class="card-value" id="total-savings-balance">...</div>
+        <div class="card-change positive">
+            <i class="fas fa-arrow-up"></i>  
+            <span>+2.5% from last month</span>
+        </div>
+    </div>
+    
+    <div class="summary-card interest-card">
+        <div class="card-header">
+            <div class="card-title">Interest Earned (YTD)</div>
+            <div class="card-icon">
+                <i class="fas fa-percentage"></i>
+            </div>
+        </div>
+        <div class="card-value" id="interest-earned">...</div>
+        <div class="card-subtitle">At 3.5% annual rate</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <h2 class="section-title">
+        <i class="fas fa-bolt"></i>
+        Quick Actions
+    </h2>
+    <div class="action-buttons">
+        <button class="action-btn deposit-btn" onclick="openDepositModal()">
+            <div class="action-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="action-text">
+                <div class="action-title">Make Deposit</div>
+                <div class="action-desc">Add funds to your account</div>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <button class="action-btn withdraw-btn" onclick="openWithdrawModal()">
+            <div class="action-icon">
+                <i class="fas fa-minus-circle"></i>
+            </div>
+            <div class="action-text">
+                <div class="action-title">Request Withdrawal</div>
+                <div class="action-desc">Withdraw from savings</div>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+
+<!-- Deposit -->
+<div class="modal-overlay" id="depositModal">
+    <div class="modal-container">
+        <button class="modal-close" onclick="closeDepositModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-header">
+            <h2>Make Deposit</h2>
+            <p>Add funds to your savings account From Account balance</p>
+        </div>
+        <form id="depositForm" action="pages/deposit_to_savings.php" method="POST">
+            <div class="form-group">
+                <label for="depositAmount">Amount (ETB)</label>
+                <input type="number" id="depositAmount" name="amount" 
+                       min="10" step="0.01" placeholder="Enter amount" required>
+            </div>
+            
+            <div class="form-group">
+                <div class="balance-info">
+                    <span>Available Total Balance:</span>
+                    <span id="availableBalance">ETB 0.00</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Confirm Deposit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Withdrawal -->
+<div class="modal-overlay" id="withdrawModal">
+    <div class="modal-container">
+        <button class="modal-close" onclick="closeWithdrawModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-header">
+            <h2>Request Withdrawal</h2>
+            <p>Withdraw funds from your savings account</p>
+        </div>
+        <form id="withdrawForm" action="pages/withdraw_from_savings.php" method="POST">
+            <div class="form-group">
+                <label for="withdrawAmount">Amount (ETB)</label>
+                <input type="number" id="withdrawAmount" name="amount" 
+                       min="10" step="0.01" placeholder="Enter amount" required>
+            </div>
+
+            <div class="form-group">
+                <div class="balance-info">
+                    <span>Available Saving Balance:</span>
+                    <span id="availableBalance">ETB 0.00</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Request Withdrawal
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<style> 
+/* =======================
+   VARIABLES & BASE STYLES
+   ======================= */
+:root {
+    --primary-blue: #2563eb;
+    --primary-light: #dbeafe;
+    --secondary: #7c3aed;
+    --secondary-light: #ede9fe;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --warning: #f59e0b;
+    --warning-light: #fef3c7;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* =======================
+   PAGE HEADER
+   ======================= */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.page-title i {
+    color: var(--primary-blue);
+    font-size: 2rem;
+}
+
+/* =======================
+   SUMMARY CARDS
+   ======================= */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.balance-card {
+    border-left: 4px solid var(--success);
+    border: 1px solid var(--success);
+}
+
+.interest-card {
+    border-left: 4px solid var(--warning);
+    border: 1px solid var(--warning);
+}
+
+.summary-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.summary-card .card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.summary-card .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.balance-card .card-icon {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.interest-card .card-icon {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+.summary-card .card-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+}
+
+.summary-card .card-subtitle {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+/* =======================
+   QUICK ACTIONS SECTION
+   ======================= */
+.quick-actions {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    border: 1px solid var(--gray-200);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--gray-800);
+}
+
+.section-title i {
+    color: var(--primary-blue);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.action-btn {
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+}
+
+.action-btn:hover {
+    border-color: var(--primary-blue);
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.action-btn.deposit-btn:hover {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.action-btn.withdraw-btn:hover {
+    border-color: var(--danger);
+    background: var(--danger-light);
+}
+
+.action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: var(--primary-light);
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.deposit-btn .action-icon {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.withdraw-btn .action-icon {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.action-text {
+    flex: 1;
+}
+
+.action-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 0.25rem;
+}
+
+.action-desc {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.action-btn .fa-chevron-right {
+    color: var(--gray-400);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.action-btn:hover .fa-chevron-right {
+    color: var(--primary-blue);
+    transform: translateX(3px);
+}
+
+.deposit-btn:hover .fa-chevron-right {
+    color: var(--success);
+}
+
+.withdraw-btn:hover .fa-chevron-right {
+    color: var(--danger);
+}
+
+/* =======================
+   TRANSACTIONS SECTION
+   ======================= */
+.transactions-section {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-200);
+    margin-bottom: 2rem;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.transactions-table thead {
+    background: var(--gray-50);
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.transactions-table th {
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.transactions-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: middle;
+}
+
+.transactions-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+/* Transaction Type Styling */
+.transaction-type {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.type-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.type-deposit .type-icon {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.type-withdrawal .type-icon {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.type-interest .type-icon {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+/* Amount Styling */
+.transaction-amount {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.amount-positive {
+    color: var(--success);
+}
+
+.amount-negative {
+    color: var(--danger);
+}
+
+/* Status Badges */
+.transaction-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-completed {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.status-pending {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+/* =======================
+   MODAL STYLING
+   ======================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-container {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideIn 0.3s ease;
+    border: 2px solid var(--primary-blue);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--gray-100);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gray-600);
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: var(--gray-200);
+    color: var(--gray-800);
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    margin-bottom: 1.5rem;
+    padding-right: 2rem;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+}
+
+.modal-header p {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+}
+
+/* =======================
+   FORM STYLING
+   ======================= */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.balance-info {
+    background: var(--gray-50);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.balance-info span:first-child {
+    color: var(--gray-600);
+}
+
+.balance-info span:last-child {
+    font-weight: 600;
+    color: var(--success);
+    font-size: 1rem;
+}
+
+/* =======================
+   BUTTON STYLING
+   ======================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* =======================
+   RESPONSIVE STYLES
+   ======================= */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .summary-card .card-value {
+        font-size: 1.75rem;
+    }
+    
+    .modal-container {
+        padding: 1.5rem;
+    }
+    
+    .transactions-section {
+        padding: 1rem;
+    }
+    
+    .transactions-table th,
+    .transactions-table td {
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .quick-actions,
+    .transactions-section,
+    .summary-card {
+        padding: 1rem;
+    }
+    
+    .modal-container {
+        padding: 1.25rem;
+        margin: 10px;
+    }
+    
+    .action-btn {
+        padding: 1rem;
+    }
+    
+    .action-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    
+    .section-title {
+        font-size: 1.125rem;
+    }
+}
+</style>
